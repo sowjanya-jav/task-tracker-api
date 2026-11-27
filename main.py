@@ -1,7 +1,7 @@
 import sqlite3
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel,Field
 
 DATABASE = "tasks.db"
 
@@ -9,13 +9,13 @@ app = FastAPI(title="Task Tracker API")
 
 
 class TaskCreate(BaseModel):
-    title: str
+    title: str = Field(min_length=1, max_length=100) 
     description: str = ""
     completed: bool = False
 
 
 class TaskUpdate(BaseModel):
-    title: str | None = None
+    title: str | None = Field(default=None, min_length=1, max_length=100)
     description: str | None = None
     completed: bool | None = None
 
